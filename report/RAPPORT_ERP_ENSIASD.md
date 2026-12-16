@@ -723,9 +723,10 @@ peuvent être traitées par des évolutions ciblées.
 
 > Remplacer par la répartition réelle et les noms des membres.### B. Lien vers le code source
 
-- Dépôt : `./` (repo local dans le dossier du projet, non poussé)
+- Dépôt : `https://github.com/zahiramachtaq/ensiasd-erp` (repo privé)
 - Contenu : `addons/ensiasd_course_summary/`, `scripts/`, `data/`,
   `migration/`, `report/`, `docker-compose.yml`.
+  *(déploiement local, pas de repo distant actif sur ce poste)*
   *(déploiement local, pas de repo distant actif sur ce poste)*
 
 ### C. Références
