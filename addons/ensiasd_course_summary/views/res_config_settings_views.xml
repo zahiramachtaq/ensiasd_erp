@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">ensiasd.ai.res.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="ENSIASD IA" string="ENSIASD IA" name="ensiasd_ai">
+                    <block title="Fournisseur de résumé par IA" id="ai_provider_block">
+                        <setting id="ai_provider_setting" string="Fournisseur"
+                                 help="Ollama = local et gratuit ; OpenAI/Groq = clé API ; Mode démo = hors-ligne.">
+                            <field name="ai_provider"/>
+                        </setting>
+                        <setting id="ai_model_setting" string="Modèle">
+                            <field name="ai_model" placeholder="llama3.1"/>
+                        </setting>
+                        <setting id="ai_base_url_setting" string="URL de base de l'API">
+                            <field name="ai_base_url" placeholder="http://localhost:11434/v1"/>
+                        </setting>
+                        <setting id="ai_api_key_setting" string="Clé API">
+                            <field name="ai_api_key" password="True"/>
+                        </setting>
+                    </block>
+                    <block title="Paramètres de génération" id="ai_generation_block">
+                        <setting id="ai_language_setting" string="Langue des résumés">
+                            <field name="ai_language"/>
+                        </setting>
+                        <setting id="ai_max_chars_setting" string="Longueur max. du support (caractères)">
+                            <field name="ai_max_chars"/>
+                        </setting>
+                        <setting id="ai_timeout_setting" string="Délai d'attente (secondes)">
+                            <field name="ai_timeout"/>
+                        </setting>
+                        <setting id="ai_temperature_setting" string="Température">
+                            <field name="ai_temperature"/>
+                        </setting>
+                        <setting id="ai_extra_body_setting" string="Paramètres avancés (JSON)"
+                                 help="Ex. : {&quot;reasoning_effort&quot;: &quot;none&quot;} pour les modèles reasoning.">
+                            <field name="ai_extra_body"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

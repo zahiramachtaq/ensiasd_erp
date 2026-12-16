@@ -1,0 +1,89 @@
+==============================================================================
+CAMPAGNE DE TESTS ENSIASD — ODOO 19 — 16/12/2026 20:50
+==============================================================================
+Serveur : http://localhost:8069 | Base : ensiasd_e2e | Admin UID : 2
+
+=== 1. CRÉATION DES COMPTES DE TEST ===
+  Étudiant  uid=5 | Professeur uid=6 | Admin ENSIASD uid=7
+  [PASS] Authentification etudiant.test@ensiasd.ma — uid=5
+  [PASS] Authentification prof.test@ensiasd.ma — uid=6
+  [PASS] Authentification admin.ensiasd@ensiasd.ma — uid=7
+
+=== 2. CONFIGURATION IA (mode démonstration d'abord) ===
+  [PASS] Provider mock activé — mock
+
+=== 3. CONTRÔLE D'ACCÈS PAR RÔLE ===
+  [PASS] Étudiant lit un cours publié — visible=True
+  [PASS] Étudiant ne lit pas un cours masqué — urs ENSIASD (ensiasd.course)\n\nIf you really, really need access, perhaps you can win ove
+  [PASS] Professeur lit ses cours (public + masqué) — 2 cours
+  [PASS] Étudiant ne crée pas de cours — or the following groups:\n\t- Accès ENSIASD/Administrateur ENSIASD\n\t- Accès ENSIASD/Prof
+  [PASS] Étudiant ne modifie pas un cours — or the following groups:\n\t- Accès ENSIASD/Administrateur ENSIASD\n\t- Accès ENSIASD/Prof
+  [PASS] Étudiant ne supprime pas un cours — n\nThis operation is allowed for the following groups:\n\t- Accès ENSIASD/Administrateur E
+  [PASS] Professeur crée un cours — id=29
+  [PASS] Professeur modifie son cours — write OK
+  [PASS] Professeur ne supprime pas (ACL) — n\nThis operation is allowed for the following groups:\n\t- Accès ENSIASD/Administrateur E
+  [PASS] Admin ENSIASD crée et modifie — CRUD complet
+  [PASS] Admin ENSIASD supprime un cours — unlink OK
+  [PASS] Étudiant n'accède pas aux paramètres IA — tings) records.\n\nThis operation is allowed for the following groups:\n\t- Role / Adminis
+  [PASS] Professeur n'accède pas aux paramètres IA — tings) records.\n\nThis operation is allowed for the following groups:\n\t- Role / Adminis
+  [PASS] Étudiant ne génère pas de résumé — or the following groups:\n\t- Accès ENSIASD/Administrateur ENSIASD\n\t- Accès ENSIASD/Prof
+
+=== 4. SCÉNARIOS D'ERREUR ===
+  [PASS] Génération sans support → UserError explicite — <Fault 2: 'Veuillez déposer un support de cours (ou extraire un texte) avant de générer un résumé.'>
+  [PASS] Fournisseur injoignable → résumé d'erreur journalisé — Impossible de joindre le fournisseur d'IA (http://127.0.0.1:9/v1/chat/completion
+  [PASS] Format .xyz refusé à l'extraction — <Fault 2: 'Format de fichier non pris en charge : support_inconnu.xyz. Formats acceptés : 
+  [PASS] Fichier vide refusé à l'extraction — <Fault 2: "Aucun texte n'a pu être extrait du support « Erreur — fichier vide ».">
+
+=== 5. TESTS MULTI-FORMATS AVEC IA RÉELLE (OLLAMA) ===
+  Configuration : ollama / qwen3.5:2b / reasoning_effort=none / timeout=300s
+
+  --- TXT : cours_python.txt ---
+  [PASS] Extraction TXT (cours_python.txt) — OK
+     texte extrait : 2420 caractères / 215 mots
+  [PASS] Génération TXT (cours_python.txt) — 76.4s | done | 
+     résumé : 156 mots | compression x1.38 | couverture 100% | terminologies hors source : 53
+
+  --- PDF : cours_python.pdf ---
+  [PASS] Extraction PDF (cours_python.pdf) — OK
+     texte extrait : 2445 caractères / 218 mots
+  [PASS] Génération PDF (cours_python.pdf) — 97.9s | done | 
+     résumé : 145 mots | compression x1.5 | couverture 89% | terminologies hors source : 61
+
+  --- DOCX : cours_python.docx ---
+  [PASS] Extraction DOCX (cours_python.docx) — OK
+     texte extrait : 2411 caractères / 215 mots
+  [PASS] Génération DOCX (cours_python.docx) — 81.0s | done | 
+     résumé : 110 mots | compression x1.95 | couverture 83% | terminologies hors source : 42
+
+  --- MD : cours_python.md ---
+  [PASS] Extraction MD (cours_python.md) — OK
+     texte extrait : 2437 caractères / 215 mots
+  [PASS] Génération MD (cours_python.md) — 105.7s | done | 
+     résumé : 153 mots | compression x1.41 | couverture 94% | terminologies hors source : 50
+
+  --- CSV : cours_python.csv ---
+  [PASS] Extraction CSV (cours_python.csv) — OK
+     texte extrait : 2778 caractères / 254 mots
+  [PASS] Génération CSV (cours_python.csv) — 103.7s | done | 
+     résumé : 153 mots | compression x1.66 | couverture 78% | terminologies hors source : 53
+
+  --- PDF : cours_bdd.pdf ---
+  [PASS] Extraction PDF (cours_bdd.pdf) — OK
+     texte extrait : 2308 caractères / 209 mots
+  [PASS] Génération PDF (cours_bdd.pdf) — 118.2s | done | 
+     résumé : 177 mots | compression x1.18 | couverture 78% | terminologies hors source : 48
+
+  --- PDF : cours_erp.pdf ---
+  [PASS] Extraction PDF (cours_erp.pdf) — OK
+     texte extrait : 2311 caractères / 192 mots
+  [PASS] Génération PDF (cours_erp.pdf) — 84.8s | done | 
+     résumé : 134 mots | compression x1.43 | couverture 78% | terminologies hors source : 43
+
+=== 6. MODE DÉMONSTRATION (MOCK) ===
+  [PASS] Mode mock génère un résumé — 119 mots
+  mock : 119 mots | couverture 83% | durée 1 ms
+  [PASS] Étudiant consulte le résumé publié — 1 résumé(s)
+
+==============================================================================
+RÉSULTAT GLOBAL : 38/38 scénarios réussis (100.0%)
+==============================================================================

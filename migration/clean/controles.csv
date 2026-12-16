@@ -1,0 +1,11 @@
+﻿filiere,module,date,heure,salle,surveillants
+GI,GI101,2025-03-10,09:00,B-202,Karim El Amrani ; Hamza Tazi
+GI,GI102,2025-03-12,11:00,B-202,Fatima Zahra Benali ; Imane Berrada
+GI,GI103,2025-03-14,14:00,A-102,Youssef Ouazzani ; Karim El Amrani
+GI,GI104,2025-03-16,09:00,Labo Info 2,Salma Idrissi ; Salma Idrissi
+GI,GI105,2025-03-18,14:00,Amphi 1,Karim El Amrani ; Youssef Ouazzani
+MSI,MSI101,2025-03-20,14:00,Labo Info 2,Mohamed Alaoui ; Mohamed Alaoui
+MSI,MSI102,2025-03-22,11:00,Labo Info 2,Nadia Chraibi ; Imane Berrada
+MSI,MSI103,2025-03-24,09:00,Labo Info 2,Hamza Tazi ; Youssef Ouazzani
+MSI,MSI104,2025-03-26,09:00,Amphi 1,Imane Berrada ; Imane Berrada
+MSI,MSI105,2025-03-28,11:00,Amphi 1,Fatima Zahra Benali ; Hamza Tazi

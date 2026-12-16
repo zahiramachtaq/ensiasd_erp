@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================== Liste =========================== -->
+    <record id="view_ensiasd_course_list" model="ir.ui.view">
+        <field name="name">ensiasd.course.list</field>
+        <field name="model">ensiasd.course</field>
+        <field name="arch" type="xml">
+            <list string="Supports de cours">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="filiere"/>
+                <field name="semester"/>
+                <field name="professor_id" widget="many2one_avatar_user"/>
+                <field name="summary_count"/>
+                <field name="student_visible"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'processing'"
+                       decoration-danger="state == 'error'"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================ Form =========================== -->
+    <record id="view_ensiasd_course_form" model="ir.ui.view">
+        <field name="name">ensiasd.course.form</field>
+        <field name="model">ensiasd.course</field>
+        <field name="arch" type="xml">
+            <form string="Support de cours">
+                <header>
+                    <button name="action_generate_summary" type="object"
+                            string="Générer le résumé IA" class="btn-primary"
+                            invisible="state == 'processing'"/>
+                    <button name="action_extract_text" type="object"
+                            string="Extraire le texte" invisible="not source_file"/>
+                    <button name="action_view_summaries" type="object"
+                            string="Voir les résumés" invisible="summary_count == 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,processing,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ex. Programmation Python — Chapitre 1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" placeholder="GI101"/>
+                            <field name="module_code"/>
+                            <field name="filiere"/>
+                            <field name="semester"/>
+                        </group>
+                        <group>
+                            <field name="professor_id"/>
+                            <field name="student_visible"/>
+                            <field name="summary_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Support du cours" name="support">
+                            <group>
+                                <field name="source_file" filename="source_filename"/>
+                                <field name="source_filename" invisible="1"/>
+                            </group>
+                            <field name="description" placeholder="Objectifs, plan du cours..."/>
+                            <separator string="Texte extrait (utilisé pour le résumé)"/>
+                            <field name="source_text" nolabel="1"
+                                   placeholder="Déposez un fichier puis cliquez sur « Extraire le texte »."/>
+                        </page>
+                        <page string="Résumés IA" name="summaries">
+                            <field name="summary_ids" context="{'default_course_id': id}">
+                                <list>
+                                    <field name="generated_at"/>
+                                    <field name="provider"/>
+                                    <field name="model_name"/>
+                                    <field name="status"/>
+                                    <field name="summary_word_count"/>
+                                    <field name="rating"/>
+                                    <field name="generated_by"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================== Recherche ======================= -->
+    <record id="view_ensiasd_course_search" model="ir.ui.view">
+        <field name="name">ensiasd.course.search</field>
+        <field name="model">ensiasd.course</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="professor_id"/>
+                <filter name="my_courses" string="Mes cours"
+                        domain="[('professor_id', '=', uid)]"/>
+                <filter name="published" string="Publiés"
+                        domain="[('student_visible', '=', True)]"/>
+                <separator/>
+                <filter name="group_filiere" string="Filière"
+                        context="{'group_by': 'filiere'}"/>
+                <filter name="group_semester" string="Semestre"
+                        context="{'group_by': 'semester'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- =========================== Action ========================== -->
+    <record id="action_ensiasd_course" model="ir.actions.act_window">
+        <field name="name">Supports de cours</field>
+        <field name="res_model">ensiasd.course</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ensiasd_course_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Déposez votre premier support de cours
+            </p>
+            <p>
+                Ajoutez un support (PDF, DOCX, TXT...), puis cliquez sur
+                « Générer le résumé IA » pour produire un résumé consultable par les étudiants.
+            </p>
+        </field>
+    </record>
+
+</odoo>

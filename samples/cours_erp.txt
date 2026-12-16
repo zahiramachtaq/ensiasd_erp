@@ -1,0 +1,44 @@
+ERP et intégration — Chapitre 3 : des progiciels à la transformation digitale
+
+Un ERP (Enterprise Resource Planning, ou progiciel de gestion intégré) est un
+système d'information qui centralise et unifie les processus métier d'une
+organisation : finance, achats, ventes, stocks, production, ressources humaines
+et relation client. Au lieu de logiciels isolés, l'ERP s'appuie sur une base de
+données unique, ce qui garantit la cohérence et la disponibilité de l'information.
+
+1. Caractéristiques d'un ERP
+Un ERP couvre plusieurs fonctions dans un même système, partage une base de
+données commune, fonctionne en temps réel et s'appuie sur des modules activables
+selon les besoins. Il intègre des workflows, des règles de gestion et un système
+de droits d'accès par rôle.
+
+2. Bénéfices attendus
+L'ERP réduit la ressaisie et les erreurs, accélère la circulation de
+l'information, améliore la traçabilité, facilite la production d'états consolidés
+et permet au management de piloter l'activité à partir de données fiables.
+
+3. Risques et facteurs d'échec
+Les projets ERP échouent souvent à cause d'un périmètre mal défini, d'une
+gouvernance faible, d'une résistance au changement, d'une migration de données
+mal préparée ou d'un excès de personnalisation. La réussite repose sur un
+sponsor fort, des utilisateurs impliqués, une conduite du changement structurée
+et une migration testée.
+
+4. Cycle de vie du projet
+Les grandes étapes sont : cadrage et analyse des besoins, conception, paramétrage,
+développement des spécifiques, migration des données, tests et recette,
+déploiement, puis maintenance et amélioration continue.
+
+5. Intégration
+L'ERP doit s'interconnecter avec les autres systèmes (messagerie, paie, BI,
+plateformes pédagogiques) via des API et des connecteurs. L'intégration doit
+préserver l'unicité de la donnée de référence et éviter les doublons.
+
+6. Conduite du changement
+La formation des utilisateurs, la communication, l'accompagnement et la prise en
+compte des résistances sont indispensables. Un plan de formation par profil et un
+support documenté augmentent l'adoption.
+
+Bonnes pratiques : limiter les développements spécifiques, privilégier le
+paramétrage standard, définir des indicateurs de succès mesurables et prévoir une
+période de double fonctionnement lors de la bascule.

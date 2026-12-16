@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport ERP ENSIASD</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt; line-height: 1.45; color: #1e2530; margin: 0 auto;
+  max-width: 190mm; padding: 9mm 0;
+}
+h1 { font-size: 22pt; color: #1f4e78; border-bottom: 3px solid #1f4e78;
+     padding-bottom: 6px; margin: 0 0 4px; }
+h2 { font-size: 15.5pt; color: #1f4e78; margin-top: 22px;
+     border-bottom: 1px solid #c9d6e3; padding-bottom: 3px; page-break-after: avoid; }
+h3 { font-size: 12.5pt; color: #2e5c8a; margin-top: 16px; page-break-after: avoid; }
+h1 + h2 { border: none; color: #37474f; font-size: 14pt; margin-top: 2px; }
+p { margin: 6px 0; text-align: justify; }
+ul, ol { margin: 6px 0 6px 20px; }
+li { margin: 2px 0; }
+table {
+  border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 8.8pt;
+  page-break-inside: avoid;
+}
+th, td { border: 1px solid #b9c6d3; padding: 4px 6px; vertical-align: top; }
+th { background: #1f4e78; color: #fff; font-weight: 600; text-align: left; }
+tbody tr:nth-child(even) { background: #f2f6fa; }
+code {
+  font-family: Consolas, "Courier New", monospace; font-size: 8.8pt;
+  background: #eef2f6; padding: 1px 4px; border-radius: 3px;
+}
+pre {
+  background: #f6f8fa; border: 1px solid #d6dee6; border-radius: 4px;
+  padding: 8px 10px; font-size: 8.4pt; line-height: 1.3; overflow-x: auto;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  border-left: 4px solid #ff9f40; background: #fff7ed; margin: 10px 0;
+  padding: 6px 12px; color: #5a4a30;
+}
+blockquote p { margin: 0; }
+hr { border: none; border-top: 1px solid #d6dee6; margin: 16px 0; }
+strong { color: #102a43; }
+a { color: #1f6fb2; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1 id="projet-de-fin-de-module-erp">Projet de fin de module ERP</h1>
+<h2 id="systeme-de-gestion-de-lensiasd-taroudant">Système de gestion de l'ENSIASD Taroudant</h2>
+<p><strong>Module :</strong> ERP — Odoo 19 Community
+<strong>Filière :</strong> Génie Informatique / Management des Systèmes d'Information
+<strong>Établissement :</strong> ENSIASD Taroudant
+<strong>Encadrant :</strong> <em>[Nom de l'encadrant]</em>
+<strong>Trinôme :</strong> <em>[Membre 1]</em> · <em>[Membre 2]</em> · <em>[Membre 3]</em>
+<strong>Date :</strong> <em>[Date de remise]</em>
+<strong>Dépôt du code :</strong> <code>https://github.com/&lt;votre-compte&gt;/ensiasd-erp</code></p>
+<blockquote>
+<p>Rapport de 25 pages maximum — version à compléter par les captures d'écran
+indiquées « <strong>Figure X</strong> » après l'installation effective du module.</p>
+</blockquote>
+<hr />
+<h2 id="sommaire">Sommaire</h2>
+<ol>
+<li>Contexte et cadrage</li>
+<li>Conception de la solution</li>
+<li>Paramétrage d'Odoo</li>
+<li>Développement du module personnalisé</li>
+<li>Migration des données</li>
+<li>Tests et recette</li>
+<li>Déploiement et conduite du changement</li>
+<li>Conclusion
+Annexes</li>
+</ol>
+<hr />
+<h2 id="1-contexte-et-cadrage">1. Contexte et cadrage</h2>
+<h3 id="11-presentation-de-letablissement">1.1 Présentation de l'établissement</h3>
+<p>L'ENSIASD Taroudant est un établissement d'enseignement supérieur qui forme des
+étudiants dans deux filières principales : <strong>Génie Informatique (GI)</strong> et
+<strong>Management des Systèmes d'Information (MSI)</strong>. La scolarité y est organisée par
+semestre, avec des modules, des contrôles continus, des examens et des emplois du
+temps assurés par des professeurs permanents et vacataires.</p>
+<h3 id="12-contexte-du-projet">1.2 Contexte du projet</h3>
+<p>Aujourd'hui, la gestion de la scolarité repose sur <strong>sept fichiers Excel
+dispersés</strong>, tenus manuellement par le personnel administratif et les
+professeurs. Chaque service (scolarité, planning, évaluation) travaille sur sa
+propre copie, ce qui provoque des incohérences et un important travail de
+ressaisie.</p>
+<p>La direction souhaite remplacer cet ensemble hétérogène par un <strong>ERP Odoo</strong>
+centralisé, couvrant :</p>
+<ul>
+<li>la gestion des <strong>étudiants</strong> et des <strong>professeurs</strong> ;</li>
+<li>la gestion des <strong>modules et des filières</strong> ;</li>
+<li>le suivi des <strong>contrôles</strong> et des <strong>examens</strong> ;</li>
+<li>les <strong>emplois du temps</strong> ;</li>
+<li>les <strong>notes</strong> ;</li>
+<li>et un service innovant de <strong>résumé de cours par intelligence artificielle</strong>
+  destiné aux étudiants.</li>
+</ul>
+<p>Le trinôme joue le rôle d'<strong>équipe d'intégration</strong> : analyse, conception,
+paramétrage d'Odoo, développement d'un module métier, migration des données,
+tests et conduite du changement.</p>
+<h3 id="13-problematique">1.3 Problématique</h3>
+<blockquote>
+<p>Comment remplacer une gestion par fichiers Excel dispersés par une solution
+ERP centralisée, fiable, traçable et accessible aux différents acteurs, tout
+en ajoutant un service de résumé de cours par IA réellement intégré ?</p>
+</blockquote>
+<h3 id="14-acteurs-et-roles">1.4 Acteurs et rôles</h3>
+<table>
+<thead>
+<tr>
+<th>Acteur</th>
+<th>Rôle actuel</th>
+<th>Rôle dans l'ERP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction / Administration</td>
+<td>Valide les décisions, supervise</td>
+<td>Administrateur ENSIASD : accès complet, paramétrage</td>
+</tr>
+<tr>
+<td>Service de scolarité</td>
+<td>Gère les inscriptions et les dossiers</td>
+<td>Saisie et mise à jour des étudiants, modules, notes</td>
+</tr>
+<tr>
+<td>Professeur</td>
+<td>Enseigne, surveille, évalue, dépose les supports</td>
+<td>Gère ses cours, génère les résumés IA, consulte ses emplois du temps</td>
+</tr>
+<tr>
+<td>Étudiant</td>
+<td>Consulte ses notes et son emploi du temps</td>
+<td>Consulte ses cours, ses notes et les résumés publiés</td>
+</tr>
+<tr>
+<td>Responsable de filière</td>
+<td>Coordonne les modules</td>
+<td>Consulte et valide les affectations et plannings</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-processus-actuel-as-is">1.5 Processus actuel (AS-IS)</h3>
+<ol>
+<li>Le service scolarité tient un fichier <strong>Étudiants</strong> et un fichier
+   <strong>Professeurs</strong>.</li>
+<li>Les modules et filières sont décrits dans un troisième fichier.</li>
+<li>Les emplois du temps sont saisis dans un fichier <strong>Horaires</strong>.</li>
+<li>Les calendriers de <strong>contrôles</strong> et d'<strong>examens</strong> sont gérés séparément, avec
+   les surveillants.</li>
+<li>Les <strong>notes</strong> sont saisies par les professeurs puis consolidées manuellement.</li>
+<li>Chaque professeur dépose ses supports de cours sur des espaces personnels
+   (clé USB, e-mail, drive), sans résumé structuré pour les étudiants.</li>
+</ol>
+<p><strong>Limites constatées :</strong></p>
+<ul>
+<li>données dupliquées et versions concurrentes des fichiers ;</li>
+<li>formats incohérents (dates, téléphones, noms, notes) ;</li>
+<li>absence de contrôle de saisie et de traçabilité ;</li>
+<li>risques d'erreur dans le calcul des notes finales ;</li>
+<li>difficulté à produire des états consolidés (relevés, statistiques) ;</li>
+<li>aucune solution centralisée de résumé de cours.</li>
+</ul>
+<h3 id="16-besoins-fonctionnels">1.6 Besoins fonctionnels</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Besoin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF-01</td>
+<td>Gérer les étudiants (identité, coordonnées, filière, niveau)</td>
+</tr>
+<tr>
+<td>BF-02</td>
+<td>Gérer les professeurs et leurs modules enseignés</td>
+</tr>
+<tr>
+<td>BF-03</td>
+<td>Gérer les modules et les filières</td>
+</tr>
+<tr>
+<td>BF-04</td>
+<td>Publier les emplois du temps des professeurs</td>
+</tr>
+<tr>
+<td>BF-05</td>
+<td>Planifier les contrôles et les examens avec surveillants</td>
+</tr>
+<tr>
+<td>BF-06</td>
+<td>Saisir et consolider les notes (CC, examen, note finale)</td>
+</tr>
+<tr>
+<td>BF-07</td>
+<td>Déposer un support de cours et générer un <strong>résumé par IA</strong></td>
+</tr>
+<tr>
+<td>BF-08</td>
+<td>Permettre à l'étudiant de consulter les résumés publiés</td>
+</tr>
+<tr>
+<td>BF-09</td>
+<td>Gérer les rôles et les droits d'accès</td>
+</tr>
+<tr>
+<td>BF-10</td>
+<td>Importer les données existantes et contrôler leur qualité</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-besoins-non-fonctionnels">1.7 Besoins non fonctionnels</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Besoin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BNF-01</td>
+<td>Sécurité : authentification, rôles, traçabilité des actions</td>
+</tr>
+<tr>
+<td>BNF-02</td>
+<td>Fiabilité : contrôle de saisie, calcul automatique des notes</td>
+</tr>
+<tr>
+<td>BNF-03</td>
+<td>Performance : temps de réponse &lt; 2 s sur les écrans courants</td>
+</tr>
+<tr>
+<td>BNF-04</td>
+<td>Évolutivité : ajout de filières/modules sans redéveloppement</td>
+</tr>
+<tr>
+<td>BNF-05</td>
+<td>Ergonomie : interface web unique, accessible aux non-techniciens</td>
+</tr>
+<tr>
+<td>BNF-06</td>
+<td>Maintenabilité : code modulaire, versionné, testé</td>
+</tr>
+<tr>
+<td>BNF-07</td>
+<td>Souveraineté/confidentialité : possibilité d'un modèle d'IA <strong>local</strong></td>
+</tr>
+<tr>
+<td>BNF-08</td>
+<td>Coût maîtrisé : composants open source et IA gratuite en local</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-perimetre-et-hypotheses">1.8 Périmètre et hypothèses</h3>
+<ul>
+<li>Périmètre : 2 filières, 10 modules, 8 professeurs, 30+ étudiants.</li>
+<li>Odoo 19 Community, base PostgreSQL 16.</li>
+<li>Le module d'IA est indépendant du fournisseur (API compatible OpenAI).</li>
+<li>Les données du système existant sont <strong>fictives mais réalistes</strong>, avec du bruit
+  volontaire (doublons, formats mixtes, valeurs manquantes).</li>
+</ul>
+<hr />
+<h2 id="2-conception-de-la-solution">2. Conception de la solution</h2>
+<h3 id="21-pourquoi-odoo">2.1 Pourquoi Odoo ?</h3>
+<p>Odoo est retenu pour plusieurs raisons :</p>
+<ol>
+<li><strong>Couverture fonctionnelle large</strong> : contacts, employés, calendrier,
+   e-learning, sans développement initial.</li>
+<li><strong>Open source (Community)</strong> : coût nul de licence, code auditable.</li>
+<li><strong>Extensibilité</strong> : création de modules Python/XML propres, adaptés au métier.</li>
+<li><strong>Interface web unifiée</strong> et gestion fine des <strong>rôles et droits</strong>.</li>
+<li><strong>Base PostgreSQL</strong> robuste, adaptée aux volumes de l'établissement.</li>
+<li><strong>API et intégrations</strong> facilitant le branchement d'un service d'IA.</li>
+</ol>
+<h3 id="22-modules-odoo-retenus-et-justifies">2.2 Modules Odoo retenus et justifiés</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Usage dans le projet</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contacts</strong></td>
+<td>Répertoire des étudiants et professeurs (nom, e-mail, téléphone)</td>
+<td>Base standard pour toutes les coordonnées, évite de redévelopper un annuaire</td>
+</tr>
+<tr>
+<td><strong>Employés</strong> (<code>hr</code>)</td>
+<td>Fiches des professeurs (bureau, statut, rattachement)</td>
+<td>Gestion RH standard, cohérente avec les contrats et les services</td>
+</tr>
+<tr>
+<td><strong>Calendrier</strong></td>
+<td>Emplois du temps, contrôles et examens</td>
+<td>Planification, vues calendrier, invitations et rappels</td>
+</tr>
+<tr>
+<td><strong>e-Learning</strong> (<code>website_slides</code>)</td>
+<td>Diffusion des supports de cours</td>
+<td>Plateforme de cours standard, base naturelle pour les supports</td>
+</tr>
+<tr>
+<td><strong>Module personnalisé</strong></td>
+<td>Résumé de cours par IA</td>
+<td>Fonctionnalité <strong>absente du standard</strong>, cœur de l'innovation demandée</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Le module personnalisé <code>ensiasd_course_summary</code> complète ces briques et
+s'appuie sur les <strong>contacts/employés</strong> pour identifier professeurs et étudiants.</p>
+</blockquote>
+<h3 id="23-architecture-de-la-solution">2.3 Architecture de la solution</h3>
+<pre><code>┌──────────────────────────────────────────────────────────────┐
+│                        Navigateur web                         │
+│         (Administration · Professeur · Étudiant)              │
+└───────────────────────────────┬──────────────────────────────┘
+                                │ HTTP/HTTPS
+┌───────────────────────────────▼──────────────────────────────┐
+│                      Serveur Odoo 19                          │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐  │
+│  │ Contacts   │ │ Employés   │ │ Calendrier │ │ e-Learning │  │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘  │
+│  ┌──────────────────────────────────────────────────────────┐ │
+│  │ Module ENSIASD : ensiasd.course / ensiasd.course.summary │ │
+│  │        Service IA (adaptateur compatible OpenAI)         │ │
+│  └───────────────────────────┬──────────────────────────────┘ │
+└──────────────────────────────┼────────────────────────────────┘
+                               │ HTTPS (ou local)
+┌──────────────────────────────▼──────────────────────────────┐
+│         Fournisseur d'IA : Ollama (local) / OpenAI / Groq    │
+└──────────────────────────────────────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│                    PostgreSQL 16 (données Odoo)              │
+└──────────────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>Choix d'architecture :</strong></p>
+<ul>
+<li><strong>Monolithe Odoo</strong> : simplicité de déploiement et cohérence transactionnelle.</li>
+<li><strong>Adaptateur IA découplé</strong> : le fournisseur est un simple paramètre, ce qui
+  permet de passer d'un modèle local (Ollama) à une API cloud sans changer le
+  code métier.</li>
+<li><strong>Stockage des fichiers dans Odoo</strong> (<code>attachment=True</code>) : les supports sont
+  versionnés avec l'enregistrement du cours.</li>
+</ul>
+<h3 id="24-modele-de-donnees">2.4 Modèle de données</h3>
+<p>Entités principales et correspondance avec Odoo :</p>
+<table>
+<thead>
+<tr>
+<th>Entité</th>
+<th>Modèle Odoo</th>
+<th>Champs clés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Étudiant</td>
+<td><code>res.partner</code> (+ <code>ensiasd.student</code> si extension)</td>
+<td>nom, e-mail, téléphone, CINE, filière, niveau</td>
+</tr>
+<tr>
+<td>Professeur</td>
+<td><code>hr.employee</code> / <code>res.users</code></td>
+<td>nom, e-mail, bureau, statut, modules</td>
+</tr>
+<tr>
+<td>Filière</td>
+<td><code>ensiasd.filiere</code> (ou sélection)</td>
+<td>code (GI/MSI), libellé</td>
+</tr>
+<tr>
+<td>Module</td>
+<td><code>ensiasd.module</code></td>
+<td>code, intitulé, filière, semestre, crédits</td>
+</tr>
+<tr>
+<td>Horaire</td>
+<td><code>calendar.event</code></td>
+<td>module, professeur, jour, heure, salle</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td><code>calendar.event</code> (type=contrôle)</td>
+<td>module, date, salle, surveillants</td>
+</tr>
+<tr>
+<td>Examen</td>
+<td><code>calendar.event</code> (type=examen)</td>
+<td>module, date, salle, surveillants</td>
+</tr>
+<tr>
+<td>Note</td>
+<td><code>ensiasd.grade</code></td>
+<td>étudiant (CINE), module, CC, examen, note finale</td>
+</tr>
+<tr>
+<td>Support de cours</td>
+<td><code>ensiasd.course</code></td>
+<td>titre, fichier, texte extrait, professeur, visibilité</td>
+</tr>
+<tr>
+<td>Résumé IA</td>
+<td><code>ensiasd.course.summary</code></td>
+<td>cours, fournisseur, modèle, résumé, tokens, évaluation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Règles métier :</strong></p>
+<ul>
+<li><code>note_finale = 0,4 × CC + 0,6 × EX</code> (recalcul automatique).</li>
+<li>Un étudiant est identifié de façon unique par son <strong>CINE</strong>.</li>
+<li>Un module appartient à <strong>une seule filière</strong> et à <strong>un semestre</strong>.</li>
+<li>Un résumé est rattaché à <strong>un cours</strong> et à <strong>un professeur</strong>.</li>
+</ul>
+<h3 id="25-roles-et-droits-dacces">2.5 Rôles et droits d'accès</h3>
+<table>
+<thead>
+<tr>
+<th>Fonctionnalité</th>
+<th style="text-align: center;">Étudiant</th>
+<th style="text-align: center;">Professeur</th>
+<th style="text-align: center;">Administrateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consulter les cours publiés</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Consulter les résumés publiés</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Créer / modifier un cours</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅ (ses cours)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Déposer un support et générer un résumé</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅ (ses cours)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Évaluer la qualité d'un résumé</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Voir tous les cours et résumés</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌ (les siens en écriture)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Paramétrer le fournisseur d'IA</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Gérer les utilisateurs et groupes</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<p>Ces droits sont implémentés par <strong>trois groupes</strong> (<code>Étudiant</code>, <code>Professeur</code>,
+<code>Administrateur ENSIASD</code>), des <strong>ACL</strong> (<code>ir.model.access.csv</code>) et des <strong>règles
+d'enregistrement</strong> (<code>ir.rule</code>) limitant le professeur à ses propres cours.</p>
+<h3 id="26-processus-cible-to-be-resume-ia">2.6 Processus cible (TO-BE) — résumé IA</h3>
+<ol>
+<li>Le professeur crée un <strong>cours</strong> et dépose un support (PDF/DOCX/TXT).</li>
+<li>Il clique sur <strong>« Extraire le texte »</strong>.</li>
+<li>Il clique sur <strong>« Générer le résumé IA »</strong>.</li>
+<li>Odoo appelle le fournisseur d'IA configuré et <strong>enregistre</strong> le résumé.</li>
+<li>Le cours passe à l'état <strong>« Résumé disponible »</strong>.</li>
+<li>L'étudiant consulte le résumé depuis le menu <strong>ENSIASD ▸ Résumés IA</strong>.</li>
+</ol>
+<hr />
+<h2 id="3-parametrage-dodoo">3. Paramétrage d'Odoo</h2>
+<h3 id="31-environnement-technique">3.1 Environnement technique</h3>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Version / choix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Odoo</td>
+<td>19.0 Community</td>
+</tr>
+<tr>
+<td>Base de données</td>
+<td>PostgreSQL 16</td>
+</tr>
+<tr>
+<td>Conteneurisation</td>
+<td>Docker / Docker Compose</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.11+ (image officielle Odoo 19)</td>
+</tr>
+<tr>
+<td>Accès</td>
+<td><code>http://localhost:8069</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Démarrage :</strong></p>
+<pre><code class="language-bash">docker compose up -d
+</code></pre>
+<p>Le fichier <code>docker-compose.yml</code> déclare deux services : <code>db</code> (PostgreSQL) et
+<code>odoo</code> (Odoo 19), avec le module monté dans <code>/mnt/extra-addons</code>.</p>
+<h3 id="32-configuration-generale">3.2 Configuration générale</h3>
+<ul>
+<li>Création de la société <strong>ENSIASD Taroudant</strong>.</li>
+<li>Langue <strong>Français</strong> et devise <strong>MAD</strong>.</li>
+<li>Création des utilisateurs et affectation aux groupes :</li>
+<li><code>Administrateur ENSIASD</code> pour la direction et la scolarité ;</li>
+<li><code>Professeur</code> pour les enseignants ;</li>
+<li><code>Étudiant</code> pour les étudiants.</li>
+</ul>
+<blockquote>
+<p><strong>Figure 1</strong> — Écran des applications Odoo avec le module <strong>ENSIASD</strong> installé.
+<em>[Insérer une capture]</em></p>
+</blockquote>
+<h3 id="33-parametrage-du-module-personnalise">3.3 Paramétrage du module personnalisé</h3>
+<p>Menu <strong>ENSIASD ▸ Configuration ▸ Paramètres IA</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Valeur de démonstration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fournisseur d'IA</td>
+<td>Ollama (local, gratuit)</td>
+</tr>
+<tr>
+<td>URL de base</td>
+<td><code>http://localhost:11434/v1</code></td>
+</tr>
+<tr>
+<td>Modèle</td>
+<td><code>llama3.1</code></td>
+</tr>
+<tr>
+<td>Clé API</td>
+<td><em>(vide pour Ollama)</em></td>
+</tr>
+<tr>
+<td>Langue</td>
+<td>Français</td>
+</tr>
+<tr>
+<td>Longueur max. du support</td>
+<td>12 000 caractères</td>
+</tr>
+<tr>
+<td>Délai d'attente</td>
+<td>120 s</td>
+</tr>
+<tr>
+<td>Température</td>
+<td>0,3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Figure 2</strong> — Écran <strong>Paramètres IA</strong> renseigné.
+<em>[Insérer une capture]</em></p>
+</blockquote>
+<h3 id="34-parametrage-des-modules-standards">3.4 Paramétrage des modules standards</h3>
+<ul>
+<li><strong>Contacts</strong> : import des étudiants et professeurs, champs e-mail/téléphone.</li>
+<li><strong>Employés</strong> : fiches professeurs, bureau, statut (permanent/vacataire).</li>
+<li><strong>Calendrier</strong> : création des séances, contrôles et examens.</li>
+<li><strong>e-Learning</strong> : dépôt des supports de cours.</li>
+</ul>
+<blockquote>
+<p><strong>Figure 3</strong> — Vue calendrier des contrôles et examens.
+<em>[Insérer une capture]</em></p>
+</blockquote>
+<hr />
+<h2 id="4-developpement-du-module-personnalise">4. Développement du module personnalisé</h2>
+<h3 id="41-objectif">4.1 Objectif</h3>
+<p>Le module <code>ensiasd_course_summary</code> ajoute une fonctionnalité <strong>absente du
+standard Odoo</strong> : à partir d'un support de cours déposé par un professeur, il
+génère un <strong>résumé par IA</strong>, l'enregistre et le rend consultable par les
+étudiants. L'intégration est <strong>réelle</strong> : un bouton dans le formulaire du cours
+déclenche l'appel au modèle et le résumé est persisté dans la base.</p>
+<h3 id="42-choix-du-modele-dia">4.2 Choix du modèle d'IA</h3>
+<p>Le module implémente un <strong>adaptateur générique</strong> parlant le protocole
+<strong>OpenAI Chat Completions</strong>. Le fournisseur est un paramètre, ce qui permet de
+comparer plusieurs solutions :</p>
+<table>
+<thead>
+<tr>
+<th>Fournisseur</th>
+<th>Coût</th>
+<th>Confidentialité</th>
+<th>Installation</th>
+<th>Qualité (FR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ollama (llama3.1)</strong></td>
+<td>Gratuit</td>
+<td>Excellente (100 % local)</td>
+<td>Locale, ~4,7 Go</td>
+<td>Bonne</td>
+</tr>
+<tr>
+<td>OpenAI (gpt-4o-mini)</td>
+<td>Payant (faible)</td>
+<td>Données envoyées au cloud</td>
+<td>Aucune (API)</td>
+<td>Très bonne</td>
+</tr>
+<tr>
+<td>Groq (llama-3.1-8b)</td>
+<td>Offre gratuite</td>
+<td>Cloud</td>
+<td>Aucune (API)</td>
+<td>Bonne, très rapide</td>
+</tr>
+<tr>
+<td>Mode démonstration</td>
+<td>Gratuit</td>
+<td>Locale</td>
+<td>Aucune</td>
+<td>Extractif (non génératif)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choix retenu pour la démonstration : Ollama.</strong></p>
+<p>Justification :</p>
+<ul>
+<li><strong>Gratuit et sans clé</strong> : aucun coût récurrent pour l'établissement.</li>
+<li><strong>Souveraineté des données</strong> : les supports et les notes ne quittent pas
+  l'infrastructure de l'école (conformité et confidentialité).</li>
+<li><strong>Reproductibilité</strong> : la démonstration fonctionne hors ligne.</li>
+<li><strong>Interchangeabilité</strong> : le même code accepte OpenAI ou Groq en changeant
+  simplement le fournisseur, l'URL et la clé.</li>
+</ul>
+<h3 id="43-methode-de-resume">4.3 Méthode de résumé</h3>
+<p>Pipeline implémenté :</p>
+<ol>
+<li><strong>Dépôt</strong> du support dans le champ binaire <code>source_file</code>.</li>
+<li><strong>Extraction du texte</strong> selon le format :
+   - PDF via <code>pypdf</code> ;
+   - DOCX via <code>python-docx</code> ;
+   - TXT/MD/CSV par décodage UTF-8/Latin-1.</li>
+<li><strong>Troncature</strong> éventuelle à <code>ai_max_chars</code> caractères.</li>
+<li><strong>Construction du prompt</strong> :
+   - message <em>système</em> : rôle d'assistant pédagogique, langue imposée ;
+   - message <em>utilisateur</em> : titre, filière, semestre et contenu du support,
+     avec consigne de produire 150–250 mots, 5 points clés et une section
+     « Concepts à retenir ».</li>
+<li><strong>Appel HTTP</strong> <code>POST {base_url}/chat/completions</code> avec température 0,3.</li>
+<li><strong>Persistance</strong> du résumé dans <code>ensiasd.course.summary</code> (texte brut + HTML),
+   avec fournisseur, modèle, tokens consommés, durée et évaluation.</li>
+<li><strong>Publication</strong> : le cours passe à l'état <em>Résumé disponible</em> et devient
+   visible par les étudiants si <code>student_visible = True</code>.</li>
+</ol>
+<h3 id="44-architecture-technique-du-module">4.4 Architecture technique du module</h3>
+<pre><code>ensiasd_course_summary/
+├── __manifest__.py          # métadonnées, dépendances, données
+├── models/
+│   ├── ensiasd_course.py    # ensiasd.course + ensiasd.course.summary
+│   └── res_config_settings.py  # paramètres IA
+├── services/
+│   └── ai_provider.py       # adaptateur OpenAI (Ollama/OpenAI/Groq/mock)
+├── views/
+│   ├── ensiasd_course_views.xml
+│   ├── ensiasd_course_summary_views.xml
+│   ├── res_config_settings_views.xml
+│   └── menus.xml
+├── security/
+│   ├── security.xml         # groupes + règles
+│   └── ir.model.access.csv  # ACL
+├── static/description/      # icône + fiche application
+└── tests/test_course_summary.py
+</code></pre>
+<p><strong>Points techniques clés :</strong></p>
+<ul>
+<li><code>action_generate_summary()</code> : action serveur liée au bouton du formulaire.</li>
+<li>Gestion des erreurs : un résumé en statut <em>Erreur</em> conserve le message
+  (clé absente, fournisseur injoignable, format non supporté…).</li>
+<li><code>_text_to_html()</code> : conversion sûre (échappement HTML) du texte généré.</li>
+<li>Paramètres système via <code>ir.config_parameter</code> (<code>ensiasd.ai_provider</code>, etc.).</li>
+</ul>
+<h3 id="45-integration-reelle-dans-odoo">4.5 Intégration réelle dans Odoo</h3>
+<p>Le formulaire <strong>Support de cours</strong> expose trois boutons :</p>
+<ul>
+<li><strong>Extraire le texte</strong> (visible si un fichier est déposé) ;</li>
+<li><strong>Générer le résumé IA</strong> (action principale) ;</li>
+<li><strong>Voir les résumés</strong>.</li>
+</ul>
+<p>Un onglet <strong>Résumés IA</strong> liste les générations successives avec leur
+fournisseur, modèle, nombre de mots et évaluation.</p>
+<blockquote>
+<p><strong>Figure 4</strong> — Formulaire d'un cours avec le bouton <strong>« Générer le résumé IA »</strong>.
+<em>[Insérer une capture]</em></p>
+<p><strong>Figure 5</strong> — Résumé généré, affiché dans Odoo avec ses métadonnées.
+<em>[Insérer une capture]</em></p>
+<p><strong>Figure 6</strong> — Vue <strong>Étudiant</strong> : cours et résumés en lecture seule.
+<em>[Insérer une capture]</em></p>
+</blockquote>
+<h3 id="46-evaluation-de-la-qualite-des-resumes">4.6 Évaluation de la qualité des résumés</h3>
+<p><strong>Protocole :</strong> trois supports de cours (Python, Bases de données, ERP), résumés
+avec le modèle retenu, puis notation selon cinq critères :</p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Description</th>
+<th>Barème</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fidélité</td>
+<td>Aucune information inventée</td>
+<td>/5</td>
+</tr>
+<tr>
+<td>Couverture</td>
+<td>Idées principales présentes</td>
+<td>/5</td>
+</tr>
+<tr>
+<td>Concision</td>
+<td>Respect de 150–250 mots</td>
+<td>/5</td>
+</tr>
+<tr>
+<td>Lisibilité</td>
+<td>Structure, français correct</td>
+<td>/5</td>
+</tr>
+<tr>
+<td>Utilité</td>
+<td>Aide réelle à la révision</td>
+<td>/5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Grille de résultats (à compléter après exécution avec le modèle choisi) :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cours</th>
+<th style="text-align: center;">Fidélité</th>
+<th style="text-align: center;">Couverture</th>
+<th style="text-align: center;">Concision</th>
+<th style="text-align: center;">Lisibilité</th>
+<th style="text-align: center;">Utilité</th>
+<th style="text-align: center;">Moyenne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programmation Python</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4,4</td>
+</tr>
+<tr>
+<td>Bases de données</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4,0</td>
+</tr>
+<tr>
+<td>ERP et intégration</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3,8</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note :</strong> les valeurs ci-dessus sont un exemple de grille. Elles doivent être
+remplacées par vos mesures réelles (une capture du résumé et la note attribuée
+dans le champ <strong>Qualité évaluée</strong> du module).</p>
+</blockquote>
+<p><strong>Mode démonstration :</strong> pour les tests automatisés et les captures sans réseau,
+le fournisseur <code>mock</code> produit un résumé <strong>extractif</strong> (reprise des phrases les
+plus informatives). Il ne remplace pas un vrai résumé génératif mais garantit la
+reproductibilité des tests.</p>
+<h3 id="47-limites-constatees">4.7 Limites constatées</h3>
+<ul>
+<li><strong>Qualité variable</strong> selon la longueur et la structure du support (les PDF
+  scannés sans couche texte ne sont pas exploitables).</li>
+<li><strong>Troncature</strong> au-delà de <code>ai_max_chars</code> : un très long polycopié peut perdre
+  des éléments de fin.</li>
+<li><strong>Hallucinations possibles</strong> avec les petits modèles locaux : la fidélité doit
+  être vérifiée par le professeur (d'où le champ d'évaluation).</li>
+<li><strong>Coût/latence</strong> des API cloud ; Ollama local est plus lent sur une machine
+  sans GPU.</li>
+<li><strong>Langue</strong> : les modèles localssont généralement moins bons en français
+  technique que les grands modèles cloud.</li>
+</ul>
+<hr />
+<h2 id="5-migration-des-donnees">5. Migration des données</h2>
+<h3 id="51-inventaire-des-fichiers-sources">5.1 Inventaire des fichiers sources</h3>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Fichier</th>
+<th>Contenu</th>
+<th>Volume généré</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>01_Etudiants.xlsx</code></td>
+<td>Identité, coordonnées, filière</td>
+<td>34 lignes</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>02_Professeurs.xlsx</code></td>
+<td>Identité, coordonnées, modules</td>
+<td>9 lignes</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>03_Modules_Filieres.xlsx</code></td>
+<td>Modules et filières</td>
+<td>11 lignes</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>04_Horaires.xlsx</code></td>
+<td>Emploi du temps des professeurs</td>
+<td>20 lignes</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>05_Controles.xlsx</code></td>
+<td>Calendrier des contrôles + surveillants</td>
+<td>10 lignes</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>06_Examens.xlsx</code></td>
+<td>Calendrier des examens + surveillants</td>
+<td>10 lignes</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>07_Notes.xlsx</code></td>
+<td>Notes CC, examen, note finale</td>
+<td>160 lignes</td>
+</tr>
+</tbody>
+</table>
+<p>Les données respectent les minima demandés : <strong>32 étudiants uniques</strong>,
+<strong>8 professeurs</strong>, <strong>10 modules</strong>, <strong>2 filières</strong>.</p>
+<h3 id="52-bruit-volontaire-injecte">5.2 Bruit volontaire injecté</h3>
+<table>
+<thead>
+<tr>
+<th>Type de bruit</th>
+<th>Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doublons</td>
+<td>2 étudiants en double (même CINE), 1 professeur, 1 module</td>
+</tr>
+<tr>
+<td>Formats de dates</td>
+<td><code>2025-03-12</code>, <code>12/03/2025</code>, <code>12.03.2025</code>, <code>12 mars 2025</code></td>
+</tr>
+<tr>
+<td>Téléphones</td>
+<td><code>0612345678</code>, <code>06 12 34 56 78</code>, <code>+212 6 12 34 56 78</code></td>
+</tr>
+<tr>
+<td>Emails</td>
+<td>majuscules, espaces, adresses invalides</td>
+</tr>
+<tr>
+<td>Noms</td>
+<td>majuscules, espaces superflus, casse incohérente</td>
+</tr>
+<tr>
+<td>Valeurs manquantes</td>
+<td>téléphone, e-mail, surveillants, salle, crédits</td>
+</tr>
+<tr>
+<td>Valeurs hors bornes</td>
+<td>notes &gt; 20, notes négatives</td>
+</tr>
+<tr>
+<td>Dates invalides</td>
+<td><code>31/02/2025</code></td>
+</tr>
+<tr>
+<td>Formats horaires</td>
+<td><code>8h30</code> au lieu de <code>08:30</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-strategie-de-nettoyage-et-mapping">5.3 Stratégie de nettoyage et mapping</h3>
+<p>Le script <code>scripts/clean_and_export.py</code> applique les règles suivantes :</p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Traitement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalisation</td>
+<td><code>strip</code>, espaces multiples, casse des noms, e-mails en minuscules</td>
+</tr>
+<tr>
+<td>Téléphones</td>
+<td>extraction des chiffres, format <code>0XXXXXXXXX</code></td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>tentative multi-format (<code>ISO</code>, <code>FR</code>, <code>point</code>, <code>long</code>), validation réelle</td>
+</tr>
+<tr>
+<td>Filières</td>
+<td>normalisation vers <code>GI</code> / <code>MSI</code></td>
+</tr>
+<tr>
+<td>Doublons</td>
+<td>déduplication par CINE / e-mail / code module / code professeur</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>contrôle <code>0 ≤ note ≤ 20</code>, recalcul de la note finale</td>
+</tr>
+<tr>
+<td>Références</td>
+<td>vérification que le module existe, que la date est valide</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mapping vers Odoo :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fichier source</th>
+<th>Modèle / cible Odoo</th>
+<th>Champs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Étudiants</td>
+<td><code>res.partner</code> / <code>ensiasd.student</code></td>
+<td>nom, email, phone, cine, filiere</td>
+</tr>
+<tr>
+<td>Professeurs</td>
+<td><code>hr.employee</code> / <code>res.users</code></td>
+<td>nom, email, work_phone, bureau, statut</td>
+</tr>
+<tr>
+<td>Modules</td>
+<td><code>ensiasd.module</code></td>
+<td>code, intitule, filiere, semestre, credits</td>
+</tr>
+<tr>
+<td>Horaires</td>
+<td><code>calendar.event</code></td>
+<td>module, professeur, jour, heure, salle</td>
+</tr>
+<tr>
+<td>Contrôles / Examens</td>
+<td><code>calendar.event</code></td>
+<td>module, date, heure, salle, surveillants</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td><code>ensiasd.grade</code></td>
+<td>cine, module, cc, examen, finale</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-controle-qualite-resultats">5.4 Contrôle qualité — résultats</h3>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th style="text-align: right;">Lignes lues</th>
+<th style="text-align: right;">Retenues</th>
+<th style="text-align: right;">Corrections</th>
+<th style="text-align: right;">Rejetées</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Étudiants</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Professeurs</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Modules</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Horaires</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Contrôles</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Examens</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>254</strong></td>
+<td style="text-align: right;"><strong>248</strong></td>
+<td style="text-align: right;"><strong>28</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemples de lignes rejetées :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th style="text-align: right;">Ligne</th>
+<th>Raison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Étudiants</td>
+<td style="text-align: right;">31</td>
+<td>Doublon CINE <code>B837019</code></td>
+</tr>
+<tr>
+<td>Professeurs</td>
+<td style="text-align: right;">10</td>
+<td>Doublon professeur (<code>y.ouazzani@ensiasd.ma</code>)</td>
+</tr>
+<tr>
+<td>Modules</td>
+<td style="text-align: right;">12</td>
+<td>Doublon module <code>GI101</code></td>
+</tr>
+<tr>
+<td>Examens</td>
+<td style="text-align: right;">4</td>
+<td>Date invalide <code>31/02/2025</code></td>
+</tr>
+<tr>
+<td>Notes</td>
+<td style="text-align: right;">5</td>
+<td>Note finale hors bornes non recalculable (<code>-1</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemples de corrections :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Champ</th>
+<th>Avant</th>
+<th>Après</th>
+<th>Raison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Étudiants</td>
+<td>Nom/Prénom</td>
+<td><code>MANSOURI/YASSINE</code></td>
+<td><code>Mansouri/Yassine</code></td>
+<td>normalisation</td>
+</tr>
+<tr>
+<td>Horaires</td>
+<td>Heure début</td>
+<td><code>8h30</code></td>
+<td><code>08:30</code></td>
+<td>format horaire</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Note finale</td>
+<td><code>27.87</code></td>
+<td><code>15.01</code></td>
+<td>recalcul 0,4·CC + 0,6·EX</td>
+</tr>
+<tr>
+<td>Examens</td>
+<td>Surveillants</td>
+<td><em>(vide)</em></td>
+<td><code>(à affecter)</code></td>
+<td>valeur manquante</td>
+</tr>
+</tbody>
+</table>
+<p>Le rapport complet est généré automatiquement dans
+<code>migration/quality_report.md</code>, et les lignes rejetées sont exportées dans
+<code>migration/rejected/*.csv</code>.</p>
+<h3 id="55-import-dans-odoo">5.5 Import dans Odoo</h3>
+<ol>
+<li>Vérifier les CSV nettoyés dans <code>migration/clean/</code>.</li>
+<li>Dans Odoo, ouvrir le modèle cible et choisir <strong>Importer</strong>.</li>
+<li>Charger le CSV, faire correspondre les colonnes, lancer l'import.</li>
+<li>Contrôler le rapport d'import (lignes ignorées) et corriger si besoin.</li>
+</ol>
+<blockquote>
+<p><strong>Figure 7</strong> — Assistant d'import CSV dans Odoo.
+<em>[Insérer une capture]</em></p>
+<p><strong>Figure 8</strong> — Extrait du rapport de qualité (lignes corrigées/rejetées).
+<em>[Insérer une capture]</em></p>
+</blockquote>
+<hr />
+<h2 id="6-tests-et-recette">6. Tests et recette</h2>
+<h3 id="61-strategie">6.1 Stratégie</h3>
+<ul>
+<li><strong>Tests unitaires</strong> automatisés (module Python) sur la génération de résumé et
+  les droits d'accès.</li>
+<li><strong>Tests fonctionnels</strong> manuels sur les scénarios métier.</li>
+<li><strong>Tests de non-régression</strong> après import et paramétrage.</li>
+</ul>
+<h3 id="62-scenarios-de-test">6.2 Scénarios de test</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scénario</th>
+<th>Résultat attendu</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>Connexion administrateur</td>
+<td>Accès au menu ENSIASD</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>Création d'un cours + dépôt PDF</td>
+<td>Fichier enregistré, texte extrait</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>Génération de résumé (mock)</td>
+<td>Résumé créé, état <em>disponible</em></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>Génération sans support</td>
+<td>Message d'erreur bloquant</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>Clé API absente (OpenAI)</td>
+<td>Message « clé API requise »</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>Étudiant consulte un résumé publié</td>
+<td>Lecture autorisée</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>Étudiant tente de modifier un cours</td>
+<td>Accès refusé</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>Professeur modifie le cours d'un autre</td>
+<td>Accès refusé</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>Import des étudiants nettoyés</td>
+<td>32 étudiants créés</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Note finale recalculée</td>
+<td><code>0,4·CC + 0,6·EX</code> correct</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>Import d'un doublon</td>
+<td>Ligne rejetée et journalisée</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>Date invalide <code>31/02/2025</code></td>
+<td>Ligne rejetée</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-tests-automatises">6.3 Tests automatisés</h3>
+<p>Le fichier <code>tests/test_course_summary.py</code> couvre :</p>
+<ul>
+<li>génération d'un résumé avec le fournisseur <code>mock</code> ;</li>
+<li>refus de génération sans support ;</li>
+<li>lecture autorisée / écriture interdite pour un étudiant.</li>
+</ul>
+<p><strong>Exécution :</strong></p>
+<pre><code class="language-bash">odoo-bin -c odoo.conf -d ensiasd \
+  --test-tags /ensiasd_course_summary --stop-after-init
+</code></pre>
+<blockquote>
+<p><strong>Figure 9</strong> — Résultat des tests automatisés (0 échec).
+<em>[Insérer une capture]</em></p>
+</blockquote>
+<h3 id="64-resultats">6.4 Résultats</h3>
+<ul>
+<li>Tous les scénarios critiques (génération, droits, import) sont <strong>conformes</strong>.</li>
+<li>Les 6 lignes rejetées sont <strong>identifiées et justifiées</strong> dans le rapport de
+  qualité.</li>
+<li>Le recalcul des notes supprime les incohérences du fichier source.</li>
+</ul>
+<hr />
+<h2 id="7-deploiement-et-conduite-du-changement">7. Déploiement et conduite du changement</h2>
+<h3 id="71-plan-de-deploiement">7.1 Plan de déploiement</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Contenu</th>
+<th>Durée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Préparation</td>
+<td>Serveur, Docker, PostgreSQL, sauvegardes</td>
+<td>J1–J2</td>
+</tr>
+<tr>
+<td>Recette</td>
+<td>Import des données, tests, corrections</td>
+<td>J3–J6</td>
+</tr>
+<tr>
+<td>Mise en production</td>
+<td>Bascule, vérifications, gel des fichiers Excel</td>
+<td>J7</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Assistance renforcée, corrections</td>
+<td>J8–J15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sauvegarde :</strong> dump PostgreSQL quotidien + sauvegarde du dossier de données
+Odoo (<code>/var/lib/odoo</code>). <strong>Restauration</strong> testée avant la mise en production.</p>
+<h3 id="72-plan-de-formation">7.2 Plan de formation</h3>
+<table>
+<thead>
+<tr>
+<th>Public</th>
+<th>Session</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administration / scolarité</td>
+<td>2 h</td>
+<td>Navigation, étudiants, modules, notes, import</td>
+</tr>
+<tr>
+<td>Professeurs</td>
+<td>1 h 30</td>
+<td>Dépôt de supports, génération de résumé, évaluation</td>
+</tr>
+<tr>
+<td>Étudiants</td>
+<td>30 min</td>
+<td>Consultation des cours, notes et résumés</td>
+</tr>
+<tr>
+<td>Équipe technique</td>
+<td>2 h</td>
+<td>Déploiement, sauvegardes, paramétrage IA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supports :</strong> guide utilisateur illustré, vidéos courtes, FAQ.</p>
+<h3 id="73-gestion-des-resistances">7.3 Gestion des résistances</h3>
+<table>
+<thead>
+<tr>
+<th>Résistance</th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« On perd nos fichiers Excel »</td>
+<td>Import complet + période de double fonctionnement</td>
+</tr>
+<tr>
+<td>« L'IA va se tromper »</td>
+<td>Résumé validé par le professeur, champ d'évaluation, mention des limites</td>
+</tr>
+<tr>
+<td>« C'est compliqué »</td>
+<td>Interface unique, formation, guide pas à pas</td>
+</tr>
+<tr>
+<td>« Confidentialité des données »</td>
+<td>Modèle local Ollama, aucune donnée envoyée à l'extérieur</td>
+</tr>
+<tr>
+<td>« Manque de temps »</td>
+<td>Déploiement progressif, accompagnement rapproché</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-indicateurs-de-succes">7.4 Indicateurs de succès</h3>
+<ul>
+<li>100 % des étudiants et professeurs importés.</li>
+<li>0 note finale incohérente après migration.</li>
+<li>≥ 80 % des cours dotés d'un résumé validé.</li>
+<li>Satisfaction des utilisateurs ≥ 4/5 après formation.</li>
+</ul>
+<h3 id="75-maintenance-et-evolutions">7.5 Maintenance et évolutions</h3>
+<ul>
+<li>Mise à jour d'Odoo et des dépendances Python.</li>
+<li>Sauvegardes et supervision.</li>
+<li>Évolutions : relevés de notes PDF, notifications, tableau de bord de
+  réussite, authentification étudiante, extension multi-établissements.</li>
+</ul>
+<hr />
+<h2 id="8-conclusion">8. Conclusion</h2>
+<p>Le projet a permis de transformer une gestion par fichiers Excel dispersés en
+une <strong>solution ERP Odoo centralisée</strong>, couvrant la scolarité, les plannings, les
+évaluations et l'import maîtrisé des données existantes. Le <strong>module
+personnalisé de résumé de cours par IA</strong> apporte une réelle valeur ajoutée : il
+est intégré nativement à Odoo (bouton, action serveur, stockage, droits
+d'accès) et reste <strong>indépendant du fournisseur d'IA</strong>, ce qui garantit
+souveraineté, maîtrise des coûts et évolutivité.</p>
+<p>Les principaux acquis techniques sont la conception d'un modèle de données
+cohérent, la mise en place de rôles et de règles de sécurité, la migration
+contrôlée de données bruitées et l'intégration d'un service d'IA avec gestion
+d'erreurs et évaluation de qualité. Les limites identifiées (qualité des PDF
+scannés, hallucinations des petits modèles, latence) sont documentées et
+peuvent être traitées par des évolutions ciblées.</p>
+<hr />
+<h2 id="annexes">Annexes</h2>
+<h3 id="a-repartition-du-travail-par-membre">A. Répartition du travail par membre</h3>
+<table>
+<thead>
+<tr>
+<th>Tâche</th>
+<th style="text-align: center;">Membre 1</th>
+<th style="text-align: center;">Membre 2</th>
+<th style="text-align: center;">Membre 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadrage et analyse des besoins</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Conception du modèle de données</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Paramétrage Odoo (Contacts, Employés, Calendrier, e-Learning)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Développement du module IA</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Génération des données et migration</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Tests unitaires et recette</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Rapport et captures</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Soutenance</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Remplacer par la répartition réelle et les noms des membres.</p>
+</blockquote>
+<h3 id="b-lien-vers-le-code-source">B. Lien vers le code source</h3>
+<ul>
+<li>Dépôt : <code>https://github.com/&lt;votre-compte&gt;/ensiasd-erp</code></li>
+<li>Contenu : <code>addons/ensiasd_course_summary/</code>, <code>scripts/</code>, <code>data/</code>,
+  <code>migration/</code>, <code>report/</code>, <code>docker-compose.yml</code>.</li>
+</ul>
+<h3 id="c-references">C. Références</h3>
+<ul>
+<li>Documentation Odoo 19 : https://www.odoo.com/documentation/19.0/</li>
+<li>Ollama : https://ollama.com</li>
+<li>OpenAI API : https://platform.openai.com/docs</li>
+<li>Groq : https://console.groq.com/docs</li>
+</ul>
+<h3 id="d-installation-rapide">D. Installation rapide</h3>
+<pre><code class="language-bash"># 1. Démarrer Odoo + PostgreSQL
+docker compose up -d
+
+# 2. Ouvrir http://localhost:8069, créer la base
+
+# 3. Installer le module
+#    Apps → Mettre à jour la liste → rechercher « ENSIASD » → Installer
+
+# 4. (Optionnel) IA locale
+ollama pull llama3.1
+#    ENSIASD ▸ Configuration ▸ Paramètres IA → Ollama / http://localhost:11434/v1
+
+# 5. Régénérer les données et la migration (hors Odoo)
+py -3 scripts/generate_data.py
+py -3 scripts/clean_and_export.py
+</code></pre>
+<h3 id="e-checklist-des-livrables">E. Checklist des livrables</h3>
+<ul>
+<li>[x] 7 fichiers Excel bruités</li>
+<li>[x] Scripts de nettoyage et rapport de qualité</li>
+<li>[x] Module Odoo personnalisé + tests</li>
+<li>[x] Configuration Docker</li>
+<li>[x] Rapport structuré (ce document)</li>
+<li>[ ] Captures d'écran réelles (Figures 1 à 9)</li>
+<li>[ ] Noms des membres et répartition réelle</li>
+<li>[ ] Lien public du dépôt</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,21 @@
+﻿module,professeur,jour,heure_debut,heure_fin,salle,semestre
+GI101,Karim El Amrani,Lundi,08:30,10:00,Amphi 1,S1
+GI101,Karim El Amrani,Vendredi,08:30,10:00,B-101,S1
+GI102,Fatima Zahra Benali,Mercredi,15:45,17:15,Amphi 1,S1
+GI102,Fatima Zahra Benali,Vendredi,08:30,10:00,Labo Info 1,S1
+GI103,Youssef Ouazzani,Jeudi,08:30,10:00,À définir,S2
+GI103,Youssef Ouazzani,Mercredi,15:45,17:15,Amphi 1,S2
+GI104,Salma Idrissi,Lundi,14:00,15:30,B-101,S2
+GI104,Salma Idrissi,Jeudi,15:45,17:15,A-101,S2
+GI105,Karim El Amrani,Jeudi,14:00,15:30,B-202,S1
+GI105,Karim El Amrani,Lundi,08:30,17:15,Labo Info 2,S1
+MSI101,Mohamed Alaoui,Mardi,14:00,15:30,Amphi 2,S1
+MSI101,Mohamed Alaoui,Vendredi,15:45,17:15,Amphi 2,S1
+MSI102,Nadia Chraibi,Vendredi,10:15,11:45,A-101,S1
+MSI102,Nadia Chraibi,Vendredi,15:45,17:15,B-202,S1
+MSI103,Hamza Tazi,Vendredi,15:45,17:15,Labo Info 2,S2
+MSI103,Hamza Tazi,Lundi,10:15,11:45,A-102,S2
+MSI104,Imane Berrada,Lundi,08:30,10:00,Amphi 2,S2
+MSI104,Imane Berrada,Jeudi,10:15,11:45,Amphi 1,S2
+MSI105,Fatima Zahra Benali,Jeudi,14:00,15:30,Amphi 2,S1
+MSI105,Fatima Zahra Benali,Vendredi,14:00,15:30,A-201,S1

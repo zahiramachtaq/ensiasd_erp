@@ -1,0 +1,38 @@
+section,contenu
+Ligne 1,Programmation Python — Chapitre 1 : les fondations du langage
+Ligne 2,"Python est un langage de programmation interprété, de haut niveau et à typage"
+Ligne 3,"dynamique, créé par Guido van Rossum. Sa syntaxe claire et lisible en fait un"
+Ligne 4,"excellent premier langage, tout en restant très utilisé en science des données,"
+Ligne 5,"en développement web, en automatisation et en intelligence artificielle."
+Ligne 6,1. Variables et types de données
+Ligne 7,Une variable est un nom associé à une valeur stockée en mémoire. Python ne
+Ligne 8,demande pas de déclarer le type : il est déduit à l'exécution. Les types de base
+Ligne 9,"sont les entiers (int), les nombres flottants (float), les chaînes de caractères"
+Ligne 10,(str) et les booléens (bool). On peut convertir une valeur d'un type à un autre
+Ligne 11,"avec int(), float(), str()."
+Ligne 12,2. Structures de contrôle
+Ligne 13,"Les instructions conditionnelles if, elif et else permettent de choisir un"
+Ligne 14,chemin d'exécution selon une condition. Les boucles for parcourent une séquence
+Ligne 15,"(liste, chaîne, range), tandis que les boucles while répètent un bloc tant qu'une"
+Ligne 16,"condition est vraie. L'indentation, obligatoire en Python, délimite les blocs."
+Ligne 17,3. Structures de données
+Ligne 18,Une liste (list) est une collection ordonnée et modifiable. Un tuple est une
+Ligne 19,collection ordonnée non modifiable. Un dictionnaire (dict) associe des clés à des
+Ligne 20,valeurs et permet une recherche rapide. Un ensemble (set) stocke des éléments
+Ligne 21,uniques. Le slicing permet d'extraire des sous-séquences (par exemple liste[1:4]).
+Ligne 22,4. Fonctions
+Ligne 23,Une fonction se définit avec le mot-clé def. Elle peut recevoir des paramètres
+Ligne 24,et renvoyer une valeur avec return. Les fonctions favorisent la réutilisation du
+Ligne 25,code et la lisibilité. Les paramètres peuvent avoir des valeurs par défaut et
+Ligne 26,être passés par mot-clé.
+Ligne 27,5. Gestion des erreurs
+Ligne 28,Les exceptions signalent une erreur à l'exécution. Le bloc try/except permet de
+Ligne 29,capturer une exception et d'y réagir sans arrêter brutalement le programme. Le
+Ligne 30,"bloc finally s'exécute toujours, par exemple pour libérer une ressource."
+Ligne 31,6. Modules et packages
+Ligne 32,Un module est un fichier Python contenant du code réutilisable. On l'importe avec
+Ligne 33,import. Un package est un dossier de modules. La bibliothèque standard offre de
+Ligne 34,"nombreux modules (math, datetime, os, json), et pip permet d'installer des"
+Ligne 35,bibliothèques tierces.
+Ligne 36,"Bonnes pratiques : nommer les variables de façon explicite, commenter les parties"
+Ligne 37,"complexes, écrire des fonctions courtes, respecter la PEP 8 et tester son code."

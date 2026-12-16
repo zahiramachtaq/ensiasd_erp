@@ -1,0 +1,11 @@
+﻿code,intitule,filiere,semestre,credits,professeur,volume_horaire
+GI101,Programmation Python,GI,S1,6,Karim El Amrani,56
+GI102,Bases de données,GI,S1,6,Fatima Zahra Benali,56
+GI103,Réseaux informatiques,GI,S2,5,Youssef Ouazzani,48
+GI104,Systèmes d'exploitation,GI,S2,5,Salma Idrissi,48
+GI105,Développement Web,GI,S1,4,Karim El Amrani,40
+MSI101,Comptabilité générale,MSI,S1,6,Mohamed Alaoui,56
+MSI102,Gestion de projet,MSI,S1,5,Nadia Chraibi,48
+MSI103,ERP ET INTÉGRATION,MSI,S2,0,Hamza Tazi,56
+MSI104,Marketing digital,MSI,S2,4,Imane Berrada,40
+MSI105,Business Intelligence,MSI,S1,5,Fatima Zahra Benali,48

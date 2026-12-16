@@ -1,0 +1,10 @@
+﻿filiere,module,date,heure,salle,surveillants
+GI,GI101,2025-06-02,11:00,B-101,Karim El Amrani ; Fatima Zahra Benali
+GI,GI102,2025-06-03,11:00,Amphi 2,
+GI,GI104,2025-06-05,14:00,B-202,Salma Idrissi ; Karim El Amrani
+GI,GI105,2025-06-06,14:00,A-102,Karim El Amrani ; Mohamed Alaoui
+MSI,MSI101,2025-06-07,09:00,Amphi 1,Mohamed Alaoui ; Imane Berrada
+MSI,MSI102,2025-06-08,11:00,A-102,Nadia Chraibi ; Hamza Tazi
+MSI,MSI103,2025-06-09,11:00,A-201,Hamza Tazi ; Imane Berrada
+MSI,MSI104,2025-06-10,11:00,Amphi 1,Imane Berrada ; Salma Idrissi
+MSI,MSI105,2025-06-11,14:00,A-101,Fatima Zahra Benali ; Nadia Chraibi

@@ -1,0 +1,44 @@
+Bases de données — Chapitre 2 : modèle relationnel et SQL
+
+Une base de données relationnelle organise l'information dans des tables
+composées de lignes (enregistrements) et de colonnes (attributs). Chaque table
+possède une clé primaire qui identifie de façon unique chaque ligne. Les clés
+étrangères établissent des relations entre tables et garantissent l'intégrité
+référentielle.
+
+1. Modèle entité-association
+Le modèle conceptuel identifie les entités, leurs attributs et les associations.
+Une association peut être de cardinalité 1:1, 1:N ou N:N. La traduction en
+modèle relationnel transforme les entités en tables et les associations en clés
+étrangères ou en tables de jointure.
+
+2. Normalisation
+La normalisation vise à réduire la redondance et les anomalies de mise à jour.
+La première forme normale (1FN) exige des valeurs atomiques. La deuxième forme
+normale (2FN) supprime les dépendances partielles à la clé. La troisième forme
+normale (3FN) supprime les dépendances transitives.
+
+3. Langage SQL
+SQL se divise en plusieurs familles : le LDD (CREATE, ALTER, DROP) pour définir
+les structures, le LMD (SELECT, INSERT, UPDATE, DELETE) pour manipuler les
+données, et le LCD (GRANT, REVOKE) pour gérer les droits.
+
+La requête SELECT permet de projeter des colonnes, de filtrer avec WHERE, de
+trier avec ORDER BY et de regrouper avec GROUP BY. Les jointures INNER JOIN,
+LEFT JOIN et RIGHT JOIN combinent les données de plusieurs tables. Les fonctions
+d'agrégation (COUNT, SUM, AVG, MIN, MAX) synthétisent les résultats.
+
+4. Transactions et intégrité
+Une transaction regroupe plusieurs opérations qui doivent réussir ou échouer
+ensemble. Les propriétés ACID (atomicité, cohérence, isolation, durabilité)
+garantissent la fiabilité. Les contraintes (NOT NULL, UNIQUE, CHECK, clé
+étrangère) protègent la qualité des données.
+
+5. Index et performance
+Un index accélère la recherche sur une colonne au prix d'un espace de stockage
+et d'un ralentissement des écritures. Il faut indexer les colonnes utilisées dans
+les filtres et les jointures, mais éviter les index superflus.
+
+Bonnes pratiques : nommer les tables et colonnes de façon cohérente, utiliser des
+clés primaires techniques, éviter SELECT *, et protéger les requêtes contre les
+injections SQL avec des requêtes paramétrées.

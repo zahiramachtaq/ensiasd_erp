@@ -1,0 +1,9 @@
+﻿id,nom,prenom,email,telephone,bureau,modules,statut
+P001,El Amrani,Karim,k.elamrani@ensiasd.ma,0661122334,B-101,"GI101, GI105",Permanent
+P002,Benali,Fatima Zahra,fz.benali@ensiasd.ma,0662233445,B-102,"GI102, MSI105",Permanent
+P003,Ouazzani,Youssef,y.ouazzani@ensiasd.ma,0663344556,B-103,GI103,Permanent
+P004,Idrissi,Salma,s.idrissi@ensiasd.ma,0664455667,B-104,GI104,Permanent
+P005,Alaoui,Mohamed,m.alaoui@ensiasd.ma,0665566778,B-105,MSI101,Permanent
+P006,Chraibi,Nadia,n.chraibi@ensiasd.ma,0666677889,B-106,,Permanent
+P007,Tazi,Hamza,h.tazi@ensiasd.ma,0667788990,B-107,MSI103,Vacataire
+P008,Berrada,Imane,i.berrada@ensiasd.ma,0668899001,B-108,MSI104,Vacataire

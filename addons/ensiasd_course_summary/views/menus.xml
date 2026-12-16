@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_ensiasd_root"
+              name="ENSIASD"
+              sequence="60"
+              web_icon="ensiasd_course_summary,static/description/icon.png"/>
+
+    <menuitem id="menu_ensiasd_course"
+              name="Supports de cours"
+              parent="menu_ensiasd_root"
+              action="action_ensiasd_course"
+              sequence="10"/>
+
+    <menuitem id="menu_ensiasd_summary"
+              name="Résumés IA"
+              parent="menu_ensiasd_root"
+              action="action_ensiasd_course_summary"
+              sequence="20"/>
+
+    <menuitem id="menu_ensiasd_config"
+              name="Configuration"
+              parent="menu_ensiasd_root"
+              sequence="90"
+              groups="group_ensiasd_manager"/>
+
+    <menuitem id="menu_ensiasd_settings"
+              name="Paramètres IA"
+              parent="menu_ensiasd_config"
+              action="base_setup.action_general_configuration"
+              sequence="10"/>
+
+</odoo>
